@@ -3,10 +3,13 @@
 # Vercel redeploys automatically when the commit lands.
 name: Daily feed
 
+# The schedule is off: a cloud scheduled task in Claude Code now updates the feed
+# using a Claude plan. To switch back to this API-key job, add the
+# ANTHROPIC_API_KEY repository secret and restore the schedule below.
 on:
-  schedule:
-    - cron: "0 13 * * *" # 13:00 UTC (morning in the US)
-    - cron: "0 1 * * *" # 01:00 UTC (evening in the US)
+  # schedule:
+  #   - cron: "0 13 * * *" # 13:00 UTC (morning in the US)
+  #   - cron: "0 1 * * *" # 01:00 UTC (evening in the US)
   workflow_dispatch: {} # lets you run it by hand from the Actions tab
 
 permissions:

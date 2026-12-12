@@ -55,4 +55,6 @@ If it prints problems, fix the summary file and run it again. On success it writ
 
 ## 4. Finish
 
-Report how many posts were added or skipped, with their titles. Don't commit, push or edit any other files.
+Report how many posts were added or skipped, with their titles. Don't edit any other files.
+
+Commit and push only if the prompt that started you says to. When it does, stage only `content/feed/`, commit with a message like `Feed: 3 new posts`, and push to `main`. Vercel redeploys the site on every push to `main`.
