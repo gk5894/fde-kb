@@ -1,0 +1,80 @@
+{
+  "slug": "gpt-63-astra-now-available-on-vercel-ai-gateway",
+  "title": "GPT-6.3 Astra Now Available on Vercel AI Gateway",
+  "url": "https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway",
+  "sourceId": "vercel",
+  "sourceName": "Vercel",
+  "author": "Zachary Chen",
+  "published": "2026-12-11T00:00:00.000Z",
+  "type": "article",
+  "oneLiner": "What GPT-6.3 Astra adds for coding work and how Vercel's AI Gateway lets you call it, plus other models, through one API.",
+  "summary": "Vercel added OpenAI's GPT-6.3 Astra to its AI Gateway, a single API that sits in front of many model providers and handles usage tracking, costs, retries and failover. The model is pitched as better at following a codebase's conventions, fixing broken tests on its own, building responsive frontends and migrating code. It supports adjustable reasoning effort, structured outputs, tool calling and Zero Data Retention, and a faster variant is available for latency-sensitive work.",
+  "takeaways": [
+    "Call it as openai/gpt-6.3-astra, or openai/gpt-6.3-astra-fast when response speed matters more than depth.",
+    "A model gateway gives one API for many providers plus retries, failover, budgets per API key and routing rules, so switching or combining models doesn't mean rewriting integration code.",
+    "Vercel passes through provider pricing with no markup and no platform fee on inference, including when you bring your own provider key (BYOK).",
+    "The gateway works with the AI SDK, OpenAI-compatible Chat Completions, the Responses API, and coding agents like Claude Code, Codex and Cursor via a Vercel CLI setup step.",
+    "Zero Data Retention support matters for enterprise deployments, where customers often require that prompts and outputs are not stored by the provider."
+  ],
+  "tags": [
+    "deployment",
+    "infrastructure",
+    "coding-tools"
+  ],
+  "readingMinutes": 2,
+  "quiz": [
+    {
+      "question": "What is the main job of an AI gateway like Vercel's?",
+      "options": [
+        "Training custom models on your company's data",
+        "Providing one API to call many model providers, with usage tracking, retries, failover and routing",
+        "Hosting your web app's frontend",
+        "Replacing the need for API keys"
+      ],
+      "answer": 1,
+      "explanation": "The gateway is a layer in front of providers that unifies the API and adds operational features like cost tracking, failover and routing rules."
+    },
+    {
+      "question": "When would you choose openai/gpt-6.3-astra-fast?",
+      "options": [
+        "When you need the highest possible reasoning quality",
+        "When you need Zero Data Retention",
+        "When the work is latency-sensitive and speed matters most",
+        "When using your own API key"
+      ],
+      "answer": 2,
+      "explanation": "The fast variant is offered specifically for latency-sensitive workloads; ZDR and BYOK are separate features."
+    },
+    {
+      "question": "How does Vercel price inference through AI Gateway?",
+      "options": [
+        "Provider price plus a 10% platform fee",
+        "A flat monthly subscription",
+        "Provider pricing with no markup and no inference platform fee, including BYOK",
+        "Free for all models"
+      ],
+      "answer": 2,
+      "explanation": "The changelog states the gateway mirrors provider pricing with no markup and no platform fee on inference, even for bring-your-own-key requests."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "AI Gateway",
+      "back": "A unified API in front of many model providers that also tracks usage and cost and handles retries, failover and routing, aiming for better uptime than any single provider."
+    },
+    {
+      "front": "BYOK (Bring Your Own Key)",
+      "back": "Using your own account key with a model provider while routing calls through a third-party service like a gateway, so the provider bills you directly."
+    },
+    {
+      "front": "Zero Data Retention (ZDR)",
+      "back": "A setting where the provider does not store your prompts or outputs. Enterprise customers often require it for sensitive data."
+    },
+    {
+      "front": "Structured outputs",
+      "back": "A model feature that forces responses to follow a defined format such as a JSON schema, so code can reliably parse them."
+    }
+  ],
+  "addedAt": "2026-12-12T05:27:04.486Z",
+  "generatedBy": "claude"
+}

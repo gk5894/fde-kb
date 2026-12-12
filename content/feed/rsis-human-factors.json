@@ -1,0 +1,79 @@
+{
+  "slug": "rsis-human-factors",
+  "title": "RSI's human factors",
+  "url": "https://www.interconnects.ai/p/rsis-human-factors",
+  "sourceId": "interconnects",
+  "sourceName": "Interconnects (Nathan Lambert)",
+  "author": "Nathan Lambert",
+  "published": "2026-12-07T22:01:39.000Z",
+  "type": "article",
+  "oneLiner": "Nathan Lambert argues that people, organizations and motivation, not just smarter models, decide who wins the race to self-improving AI.",
+  "summary": "Nathan Lambert argues that forecasts of recursive self-improvement (RSI) focus too much on star researchers and internal models, and too little on how labs organize people. He points to Meta's reboot, xAI's turnover and Google's comeback as evidence that structure can matter more than individuals, and says today's models still need skilled people to point, correct and scope them, which is why researchers are working harder than ever. He also argues competitive drive can erode safety and calibration, and offers critical views of Anthropic's culture.",
+  "takeaways": [
+    "How a lab is organized can matter more than its best individuals; Google recovered despite losing key researchers.",
+    "Agents still need expert people to point, correct, scope and wrangle them, so humans remain a key bottleneck on progress.",
+    "Lambert expects AI to make models much cheaper through more verifiable work like pretraining improvements and inference cost reduction, even if full RSI is harder.",
+    "Competition and personal rivalry are powerful motivators in AI labs, but they can push aside safety, calibration and careful thinking.",
+    "Most AI forecasts treat capabilities in isolation and ignore how AI changes the organizations it's embedded in."
+  ],
+  "tags": [
+    "research",
+    "safety"
+  ],
+  "readingMinutes": 7,
+  "quiz": [
+    {
+      "question": "What does Lambert say forecasters overlook about RSI?",
+      "options": [
+        "Chip supply",
+        "Human and organizational factors",
+        "Energy costs",
+        "Open-source models"
+      ],
+      "answer": 1,
+      "explanation": "He argues the industry has a blindspot for how important people and organizational structure are to building leading models."
+    },
+    {
+      "question": "Why does Lambert think researchers in SF are working harder than ever?",
+      "options": [
+        "Salaries fell",
+        "Models still need expert people to point, correct and scope them",
+        "Labs banned AI tools",
+        "Compute is free"
+      ],
+      "answer": 1,
+      "explanation": "Today's models are tools that need expert craftspeople, and the excitement of overnight agent progress keeps people pushing."
+    },
+    {
+      "question": "What downside of intense competition does he highlight?",
+      "options": [
+        "Higher prices",
+        "Degraded safety, calibration and careful judgment",
+        "Slower releases",
+        "Fewer startups"
+      ],
+      "answer": 1,
+      "explanation": "He argues the drive to win can override sense-making and make safety coordination messier."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does RSI stand for?",
+      "back": "Recursive self-improvement: AI systems helping to build better versions of themselves, potentially speeding up progress dramatically."
+    },
+    {
+      "front": "Lambert's core claim about AI labs?",
+      "back": "Organization and human motivation can matter more than star individuals or early access to better internal models."
+    },
+    {
+      "front": "Why does Lambert expect models to get much cheaper?",
+      "back": "AI in the loop can speed up pretraining and inference-cost research, which are relatively easy to verify."
+    },
+    {
+      "front": "What's a hidden cost of competition between labs, per Lambert?",
+      "back": "It can crowd out safety, calibration and maturity, and make it hard to slow down."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}

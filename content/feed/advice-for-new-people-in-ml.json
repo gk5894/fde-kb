@@ -1,0 +1,79 @@
+{
+  "slug": "advice-for-new-people-in-ml",
+  "title": "Advice for New People in ML",
+  "url": "https://www.interconnects.ai/p/advice-for-new-people-in-ml",
+  "sourceId": "interconnects",
+  "sourceName": "Interconnects (Nathan Lambert)",
+  "author": "Nathan Lambert",
+  "published": "2026-12-11T14:29:50.000Z",
+  "type": "article",
+  "oneLiner": "Nathan Lambert's playbook for getting noticed in machine learning: deep niche learning, high-effort cold emails, building in public, and patience.",
+  "summary": "Written for a NeurIPS workshop for first-time attendees, this post lays out how Lambert sees early ML careers actually progress. He warns that successful people often misjudge what caused their success, so advice should be adapted rather than copied. His playbook is to learn deeply in a narrow area, contribute real work like open-source code or insightful blog posts, send thoughtful cold emails, and keep going for months, since even good work can take 6 to 12 months to get noticed.",
+  "takeaways": [
+    "Treat any expert's advice as their best guess about their own path; find your own route to visibility rather than copying someone's Twitter-and-blog playbook.",
+    "Go deep in one narrow niche first: read papers closely, question claims, and find contradictions in the literature before trying to be a generalist.",
+    "Cold email still works if it gives the recipient something, usually an idea; Lambert gets hundreds of emails a week, about one is high-effort and human-written, and he always answers it.",
+    "Build in public with blog posts, repos and investigations of open models; few candidates have more than two insightful posts or a real open-source contribution, so this stands out.",
+    "Hiring signals he looks for: never sending AI slop without a disclaimer, clear spoken communication, knowing your whole technical stack end to end, and not settling for the first good result.",
+    "As AI makes raw output cheap, the scarce skills become understanding what's happening and packaging and explaining it, and more hiring flows through personal networks than applications."
+  ],
+  "tags": [
+    "careers"
+  ],
+  "readingMinutes": 10,
+  "quiz": [
+    {
+      "question": "According to Lambert, what makes a cold email most likely to get a reply?",
+      "options": [
+        "Keeping it under three sentences",
+        "Using AI to personalize it at scale",
+        "Giving the recipient something of value, usually an idea, and writing it with real effort",
+        "Attaching a full résumé and transcript"
+      ],
+      "answer": 2,
+      "explanation": "He says the best emails offer something to the reader and create a reason to reply; he discards AI-written email and always answers rare high-effort human ones."
+    },
+    {
+      "question": "Why does Lambert caution readers against copying his exact playbook?",
+      "options": [
+        "Because the ML field no longer values public writing",
+        "Because people are bad at knowing what really caused their success, and his path relied on his particular strengths and niche",
+        "Because blogging is against most employers' policies",
+        "Because open-source contributions are no longer noticed"
+      ],
+      "answer": 1,
+      "explanation": "He notes advice reflects what someone thinks worked, not necessarily what did, and his path depended on fast writing, Twitter skill and a rare open-but-frontier niche."
+    },
+    {
+      "question": "Which is one of Lambert's signs that someone is no longer 'new to ML'?",
+      "options": [
+        "They have published at a top conference",
+        "They know exactly how their experimental stack works, such as how data becomes tokens, from having fixed bugs throughout it",
+        "They have a large social media following",
+        "They can use many different ML frameworks"
+      ],
+      "answer": 1,
+      "explanation": "He lists complete knowledge of one's experimental stack, earned by debugging every layer, as a key hiring criterion."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Lambert's view on 'distribution'",
+      "back": "Great work rarely speaks for itself; networks, relationships and getting your work seen compound over time. He suggests PhD students start building an online presence around the end of their second year."
+    },
+    {
+      "front": "How long can it take to get noticed?",
+      "back": "Months of independent study before you can do strong work, then often another 6–12 months after outreach or open-source contributions start landing."
+    },
+    {
+      "front": "What does 'never sends slop' mean as a hiring criterion?",
+      "back": "Never passing along low-quality, unreviewed AI output in work, email or papers; if AI was used, say so clearly and explain how to read it."
+    },
+    {
+      "front": "How is AI changing what scarce skills look like?",
+      "back": "Producing output is getting nearly free, so understanding what is going on and packaging and explaining work clearly become the differentiators."
+    }
+  ],
+  "addedAt": "2026-12-12T05:27:03.387Z",
+  "generatedBy": "claude"
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "the-state-of-production-ai-in-2026",
+  "title": "The State of Production AI in 2026",
+  "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+  "sourceId": "vercel",
+  "sourceName": "Vercel",
+  "author": "Amelia Charles",
+  "published": "2026-12-09T05:00:00.000Z",
+  "type": "article",
+  "oneLiner": "A year of real usage data from Vercel's AI Gateway: who companies pay, how open-weight models took over volume, and how agents came to drive most spend.",
+  "summary": "Vercel analyzed a year of anonymized traffic on its AI Gateway. Anthropic led spend every month but its share fell from 69% to 40% as demand grew more than 30x overall, while open-weight models rose from 7% to 62% of tokens, mostly for high-volume workloads. Agents accounted for nearly nine in ten dollars of spend by November, models typically lost half their share within a month of a successor's launch, and the heaviest users ran many models and shifted routine work to cheaper ones.",
+  "takeaways": [
+    "There are two markets: frontier models for hard planning and critical tasks, and cheaper workhorse models for high-volume routine work. Teams increasingly hand off from the first to the second.",
+    "Open-weight models went from 7% to 62% of tokens in 11 months, mostly from big teams moving large workloads, since closed models cost about 3x more per token for the median team.",
+    "Where a model is hosted matters for enterprise buyers: US providers now serve most Chinese open-weight model traffic, which helps with compliance, data handling and procurement.",
+    "Agents drove nearly 90% of spend: long inputs, reused context, frequent calls and short outputs. Agent traffic still dips on weekends, because people assign and review the work.",
+    "Models churn fast: about three in four lost at least half their spend share within a month of a successor's launch, so being able to evaluate and switch models quickly is an advantage.",
+    "With everyone able to use the same models, Vercel argues lasting advantage comes from a company's own knowledge, evaluations and work history."
+  ],
+  "tags": [
+    "deployment",
+    "product",
+    "agents"
+  ],
+  "readingMinutes": 12,
+  "quiz": [
+    {
+      "question": "Roughly what share of AI Gateway spend came from agents by November 2026?",
+      "options": [
+        "About 10%",
+        "About 30%",
+        "Nearly 90%",
+        "Exactly 50%"
+      ],
+      "answer": 2,
+      "explanation": "By Vercel's workload-shape estimate, agents accounted for nearly nine in ten dollars of spend."
+    },
+    {
+      "question": "Why did open-weight models win most of the token volume?",
+      "options": [
+        "They were always more capable",
+        "High-volume teams moved routine workloads to them because they're much cheaper per token",
+        "Regulations required it",
+        "Closed models were unavailable"
+      ],
+      "answer": 1,
+      "explanation": "Closed models cost about 3x more per token for the median team, so the savings add up fastest for heavy users."
+    },
+    {
+      "question": "What does Vercel suggest will be a company's lasting advantage?",
+      "options": [
+        "Exclusive model access",
+        "The cheapest GPUs",
+        "Its own accumulated knowledge, evaluations and work history",
+        "Having the most models"
+      ],
+      "answer": 2,
+      "explanation": "Since most companies can use the same models, the compounding advantage is proprietary context and evaluations."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What are the two AI markets Vercel describes?",
+      "back": "Frontier models for the hardest, most critical tasks, and cost-efficient workhorse models for high-volume routine work."
+    },
+    {
+      "front": "What is an open-weight model?",
+      "back": "A model whose trained weights are publicly released, so anyone can host and run it."
+    },
+    {
+      "front": "How does agent traffic look different from chat?",
+      "back": "Long inputs, reused context, frequent model calls and short outputs. It also follows the work week, while chat peaks on weekends."
+    },
+    {
+      "front": "Why does fast model churn matter for an FDE?",
+      "back": "Most models lose half their usage soon after a successor launches, so customers need an easy way to evaluate and swap models."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}

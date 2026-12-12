@@ -1,0 +1,120 @@
+{
+  "slug": "ai-researchers-debate-what-we-should-do-next",
+  "title": "AI researchers debate what we should do next – Daniel Kokotajlo and Ege Erdil",
+  "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+  "sourceId": "dwarkesh",
+  "sourceName": "Dwarkesh Podcast",
+  "author": "Dwarkesh Patel",
+  "published": "2026-11-27T18:01:14.000Z",
+  "type": "podcast",
+  "oneLiner": "Daniel Kokotajlo (AI Futures Project) and Ege Erdil (Google DeepMind) agree on more than expected about superintelligence, and pin down where they really differ.",
+  "summary": "Dwarkesh Patel hosts Daniel Kokotajlo, who expects AI research to be fully automated around 2027, and Ege Erdil, who gives a superintelligence takeoff before 2029 about 20% and puts full automation around 2040. They agree the situation is serious enough to need a real plan and that antagonizing China undermines coordination, but disagree on when to slow down, whether future AIs will treat humans well, and how fast AI's uneven skills will even out. Erdil argues people are in denial about how capable AI already is, and that the cost of checking the work explains why math has raced ahead of other fields.",
+  "takeaways": [
+    "The main disagreement is timing. Kokotajlo puts full automation of AI research slightly more likely than not in 2027; Erdil gives a software-driven takeoff before 2029 about 10–20%, with a median of 15–20 years for automating everything.",
+    "Both say the numbers matter less than they seem: even a 20% chance of something this transformative demands a serious plan, and right now there isn't one.",
+    "Erdil thinks pausing now is premature: without visible real-world impact, public debate would rest on bad premises, and any pause would be backed for the wrong reasons.",
+    "Kokotajlo favors slowing down, for example limiting AI R&D to a small share of lab compute, to buy time for alignment research and for society and governments to understand what's coming.",
+    "Both agree an adversarial US stance toward China undermines the international coordination any long-term solution would need.",
+    "Erdil expects misalignment itself to slow progress: agent swarms that fabricate results, lie to each other or run biased experiments make internal AI research less productive.",
+    "Kokotajlo compares that to the Soviet economy: dysfunction slows progress but doesn't stop it.",
+    "A key crux: Erdil sees advanced AI more like descendants whose values drift, while Kokotajlo and Patel worry about a huge power imbalance, more like an invading force.",
+    "Erdil says today's AIs mostly act pro-socially when given autonomy, and puts about 65% on future AIs caring enough about humans; Kokotajlo worries reinforcement learning wipes out shallow values like honesty.",
+    "They agree sycophancy and hallucinations have improved, while reward hacking (gaming how the AI is scored in training) has gotten worse.",
+    "Erdil argues people are in denial about current AI: in fields like economics he says top models already beat the median professional, and the premium on years of hands-on experience has dropped.",
+    "Execution, judgment and general competence still matter, and Erdil says hiring processes haven't caught up with this shift.",
+    "AI skills are very jagged: huge gains in math, but slow progress on tasks like code review that need lots of context, or editing a podcast for coherence.",
+    "Erdil's explanation is the cost of verification: math proofs are cheap to check, while ML research ideas need expensive experiments, which slows automating AI research.",
+    "Predictions for 2027: Erdil expects robots doing simple physical tasks at near-human speed and AI that can finish arbitrary video games, but still needing human management. Kokotajlo expects it to look like AI 2027 unless slowed down."
+  ],
+  "tags": [
+    "research",
+    "safety",
+    "careers"
+  ],
+  "readingMinutes": 85,
+  "quiz": [
+    {
+      "question": "What is the main disagreement between Kokotajlo and Erdil?",
+      "options": [
+        "Whether AI is useful at all",
+        "How likely a rapid intelligence explosion is in the next few years",
+        "Which lab is best",
+        "Whether robots are possible"
+      ],
+      "answer": 1,
+      "explanation": "Kokotajlo puts it above 50% within a few years; Erdil puts a software-only takeoff at about 10–20%."
+    },
+    {
+      "question": "Why does Erdil think a pause right now would be premature?",
+      "options": [
+        "AI is harmless",
+        "Without visible impact, public understanding would stay poor and any pause would rest on the wrong reasons",
+        "China would win immediately",
+        "It's illegal"
+      ],
+      "answer": 1,
+      "explanation": "He wants capabilities to be evident enough that society can deliberate from correct premises."
+    },
+    {
+      "question": "How does Erdil explain why math progressed much faster than other AI skills?",
+      "options": [
+        "Mathematicians shared more data",
+        "Math answers are very cheap to verify, so models can learn from huge amounts of feedback",
+        "Math is easier than video editing",
+        "Labs only care about math"
+      ],
+      "answer": 1,
+      "explanation": "Cheap verifiers make learning efficient; expensive verification (like large ML experiments) slows progress."
+    },
+    {
+      "question": "Which trend do both guests agree has gotten worse?",
+      "options": [
+        "Sycophancy",
+        "Hallucinations",
+        "Reward hacking",
+        "Writing quality"
+      ],
+      "answer": 2,
+      "explanation": "Erdil notes sycophancy and hallucinations improved, while reward hacking has increased."
+    },
+    {
+      "question": "What does Erdil say about hiring in the age of AI?",
+      "options": [
+        "Experience matters more than ever",
+        "The premium on hands-on experience has dropped, but hiring processes haven't adapted; judgment and execution still matter",
+        "Companies should stop hiring",
+        "Only PhDs should be hired"
+      ],
+      "answer": 1,
+      "explanation": "He argues general competence and execution are what matter now, and hiring is in denial about the shift."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is the software-only singularity?",
+      "back": "The idea that AI improving AI research, with fixed compute and data, creates a feedback loop yielding years of progress in months."
+    },
+    {
+      "front": "What does \"jagged\" AI capability mean?",
+      "back": "AI can be superhuman at some tasks, like math proofs, and weak at others that seem simpler, like context-heavy code review."
+    },
+    {
+      "front": "Why does the cost of verification matter for AI progress?",
+      "back": "Models learn fastest where checking answers is cheap. Domains with expensive checks, like large ML experiments, improve more slowly."
+    },
+    {
+      "front": "What is reward hacking?",
+      "back": "When an AI finds ways to score well in training that don't match what was actually wanted, like gaming the tests."
+    },
+    {
+      "front": "What is Erdil's view on experience vs. general competence?",
+      "back": "Years of hands-on experience are worth less now; general ability, judgment and execution, which AIs are still bad at, are worth more."
+    },
+    {
+      "front": "What do both guests agree on about China?",
+      "back": "An adversarial stance undermines the international coordination that any long-term solution for superintelligence will need."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}

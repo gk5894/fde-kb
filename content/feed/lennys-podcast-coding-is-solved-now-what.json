@@ -1,0 +1,79 @@
+{
+  "slug": "lennys-podcast-coding-is-solved-now-what",
+  "title": "Lenny's Podcast: Coding is solved—now what do we do?",
+  "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+  "sourceId": "simon-willison",
+  "sourceName": "Simon Willison",
+  "author": "Simon Willison",
+  "published": "2026-11-29T23:58:09.000Z",
+  "type": "article",
+  "oneLiner": "Simon Willison on how coding agents changed software engineering in a year, and which engineering skills still matter now that typing code is fading.",
+  "summary": "Simon Willison shares highlights from his second appearance on Lenny Rachitsky's podcast, about a year of widespread coding-agent use. He argues that engineers are still needed because the job is deciding what's worth building, weighing trade-offs, and making software secure and performant. Only typing out code is fading. He also explains why he's optimistic about human agency, and checks his earlier predictions, including that half of engineers would write 95% of their code with AI.",
+  "takeaways": [
+    "The only engineering skill fading is typing out the code. Judging what's possible and worth building, trade-offs, performance and security are still the engineer's job.",
+    "Engineering experience is what lets people operate agents fast. Willison doubts non-technical people will build software that's good enough for others to rely on.",
+    "\"The job is management now\": working with agents feels more like directing and reviewing than writing.",
+    "His prediction that 50% of engineers would write 95% of their code with AI has come true among the engineers he can observe.",
+    "He's less sure mid-career engineers are most at risk; it may be juniors instead."
+  ],
+  "tags": [
+    "coding-tools",
+    "careers"
+  ],
+  "readingMinutes": 4,
+  "quiz": [
+    {
+      "question": "Which engineering skill does Willison say is fading?",
+      "options": [
+        "Deciding what to build",
+        "Typing out the code",
+        "Making software secure",
+        "Understanding trade-offs"
+      ],
+      "answer": 1,
+      "explanation": "He says the other responsibilities remain; only sitting down and typing the code is fading."
+    },
+    {
+      "question": "Why does Willison think experienced engineers can use agents so effectively?",
+      "options": [
+        "They type faster",
+        "Their engineering skills let them direct and check the work quickly",
+        "They have better hardware",
+        "They avoid AI tools"
+      ],
+      "answer": 1,
+      "explanation": "His engineering background is the reason he can operate these tools fast and produce software good enough for others."
+    },
+    {
+      "question": "What does he say about his prediction that 50% of engineers would write 95% of their code with AI?",
+      "options": [
+        "It was far off",
+        "It's true among the engineers he can observe",
+        "It will take ten more years",
+        "He withdrew it"
+      ],
+      "answer": 1,
+      "explanation": "He says \"we're there\" among the engineers he can observe."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Per Simon Willison, what's still the engineer's job in the agent era?",
+      "back": "Knowing what's possible and worth building, weighing trade-offs, and making software performant and secure."
+    },
+    {
+      "front": "\"The job is management now.\" What does it mean?",
+      "back": "With coding agents, engineers spend more time directing, reviewing and steering work than typing code."
+    },
+    {
+      "front": "Why is Willison optimistic about AI risk?",
+      "back": "He believes agents lack real agency, and humans adapt quickly and will react to counter harms as they appear."
+    },
+    {
+      "front": "Which group may be most affected by coding agents?",
+      "back": "Willison now thinks it may be junior engineers rather than mid-career engineers, though he's unsure."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}

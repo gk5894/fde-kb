@@ -1,0 +1,80 @@
+{
+  "slug": "lessons-from-12-evals",
+  "title": "Lessons from 12 Evals: Where They Break and What to Measure Instead",
+  "url": "https://eugeneyan.com/writing/public-evals",
+  "sourceId": "eugene-yan",
+  "sourceName": "Eugene Yan",
+  "author": "Eugene Yan",
+  "published": "2026-11-22T00:00:00.000Z",
+  "type": "article",
+  "oneLiner": "A close look at 12 public AI benchmarks: how they're built, where their graders get it wrong, and what to measure for real-world reliability.",
+  "summary": "Eugene Yan reviews twelve public evals across coding, knowledge work and computer use. Most share the same parts (instruction, environment, grader, optional reference) and similar design choices, but in eight of the twelve there's evidence the grader failed work that should have passed, and some pass hallucinated work. He argues we should measure reliability across repeated runs, count human review time as the real cost, test multi-turn collaboration, invest in better graders, and evaluate models inside your own production harness.",
+  "takeaways": [
+    "Every eval task has an instruction, an environment, a grader, and sometimes a human reference solution. Benchmarks are now versioned and maintained like software.",
+    "Agents fail most often by skipping verification or stopping early, and by dropping requirements stated in the prompt. These are errors a basic self-check would catch.",
+    "Graders are often wrong. Checks stricter than the prompt fail correct work, and keyword-style checks pass wrong work. One analysis found material hallucinations in over 60% of outputs that passed every criterion.",
+    "Measure reliability (pass^k: solved in all k tries), not just average pass rate. Two agents at 70% can differ hugely: one is reliably right on 70% of tasks, the other is a coin flip you must always check.",
+    "Cost per task is misleading. The scarce resource is human attention for reviewing and fixing outputs, not tokens.",
+    "Scores belong to a model plus its harness. The same model can score very differently in another harness, so test models in your own setup."
+  ],
+  "tags": [
+    "evals",
+    "agents"
+  ],
+  "readingMinutes": 40,
+  "quiz": [
+    {
+      "question": "What does pass^k measure?",
+      "options": [
+        "The average pass rate over k tasks",
+        "Whether a task is solved in all k repeated attempts, a measure of reliability",
+        "The cost of k runs",
+        "The fastest of k runs"
+      ],
+      "answer": 1,
+      "explanation": "pass^k counts a task as solved only if every one of k trials passes, which separates reliable agents from inconsistent ones."
+    },
+    {
+      "question": "According to the post, what is the scarce resource that cost-per-task metrics miss?",
+      "options": [
+        "GPU memory",
+        "Human attention to review and fix outputs",
+        "Internet bandwidth",
+        "Training data"
+      ],
+      "answer": 1,
+      "explanation": "Cheap models that fail silently can cost far more in expert review time than they save in tokens."
+    },
+    {
+      "question": "What is a false negative in an eval?",
+      "options": [
+        "The grader passes wrong work",
+        "The grader fails work that is actually correct",
+        "The model refuses to answer",
+        "The task is too easy"
+      ],
+      "answer": 1,
+      "explanation": "False negatives often come from checks stricter than the prompt, unstated requirements, or wrong answer keys."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What are the four parts of an eval task?",
+      "back": "Instruction, environment, grader, and an optional reference solution from a human expert."
+    },
+    {
+      "front": "What is all-pass scoring?",
+      "back": "A task passes only if every test or criterion passes. It's useful when partial work isn't usable, but one bad check can fail a correct solution."
+    },
+    {
+      "front": "Why evaluate a model in your own harness?",
+      "back": "Scores reflect the model plus the harness (prompt, tools, retries). The same model can score very differently elsewhere."
+    },
+    {
+      "front": "What are the two most common agent failure modes across these evals?",
+      "back": "Skipping verification or stopping early, and missing requirements stated in the prompt."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}

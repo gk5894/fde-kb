@@ -6,12 +6,24 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "ingest": "tsx scripts/ingest.ts",
+    "typecheck": "tsc --noEmit",
+    "feed:queue": "tsx scripts/ingest.ts --queue .feed-queue",
+    "feed:save": "tsx scripts/save-post.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@mozilla/readability": "^0.6.0",
+    "@supabase/supabase-js": "^2.109.0",
+    "linkedom": "^0.18.15",
+    "marked": "^18.4.1",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "rss-parser": "^3.13.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -19,6 +31,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

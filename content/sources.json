@@ -1,0 +1,18 @@
+[
+  { "id": "anthropic-engineering", "name": "Anthropic Engineering", "kind": "lab", "type": "html", "url": "https://www.anthropic.com/engineering", "linkPattern": "^/research/(?!team/)[a-z0-9-]+$" },
+  { "id": "openai", "name": "OpenAI", "kind": "lab", "type": "rss", "url": "https://openai.com/news/rss.xml" },
+  { "id": "deepmind", "name": "Google DeepMind", "kind": "lab", "type": "rss", "url": "https://deepmind.google/blog/rss.xml" },
+  { "id": "simon-willison", "name": "Simon Willison", "kind": "engineer", "type": "rss", "url": "https://simonwillison.net/atom/entries/" },
+  { "id": "hamel-husain", "name": "Hamel Husain", "kind": "engineer", "type": "rss", "url": "https://hamel.dev/index.xml" },
+  { "id": "eugene-yan", "name": "Eugene Yan", "kind": "engineer", "type": "rss", "url": "https://eugeneyan.com/rss/" },
+  { "id": "chip-huyen", "name": "Chip Huyen", "kind": "engineer", "type": "rss", "url": "https://huyenchip.com/feed.xml" },
+  { "id": "lilian-weng", "name": "Lilian Weng", "kind": "engineer", "type": "rss", "url": "https://lilianweng.github.io/index.xml" },
+  { "id": "karpathy", "name": "Andrej Karpathy", "kind": "engineer", "type": "rss", "url": "https://karpathy.bearblog.dev/feed/" },
+  { "id": "jason-liu", "name": "Jason Liu", "kind": "engineer", "type": "rss", "url": "https://jxnl.co/feed_rss_created.xml" },
+  { "id": "interconnects", "name": "Interconnects (Nathan Lambert)", "kind": "engineer", "type": "rss", "url": "https://www.interconnects.ai/feed" },
+  { "id": "cursor", "name": "Cursor", "kind": "company", "type": "html", "url": "https://cursor.com/blog", "linkPattern": "^/blog/(?!topic/)[a-z0-9-]+$" },
+  { "id": "langchain", "name": "LangChain", "kind": "company", "type": "html", "url": "https://blog.langchain.com/", "linkPattern": "^/blog/[a-z0-9-]+$" },
+  { "id": "vercel", "name": "Vercel", "kind": "company", "type": "rss", "url": "https://vercel.com/atom", "include": "\\b(AI|agent|agents|LLM|model|v0|MCP)\\b" },
+  { "id": "dwarkesh", "name": "Dwarkesh Podcast", "kind": "podcast", "type": "rss", "url": "https://www.dwarkesh.com/feed", "deepDive": true },
+  { "id": "latent-space", "name": "Latent Space", "kind": "podcast", "type": "rss", "url": "https://www.latent.space/feed" }
+]

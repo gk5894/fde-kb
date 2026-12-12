@@ -1,0 +1,80 @@
+{
+  "slug": "how-mozilla-used-gpt-6-cyber-to-find-146-firefox-bugs",
+  "title": "How Mozilla Used GPT-6 Cyber to Find 146 Firefox Bugs",
+  "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+  "sourceId": "openai",
+  "sourceName": "OpenAI",
+  "published": "2026-12-11T00:00:00.000Z",
+  "type": "article",
+  "oneLiner": "How Mozilla built a two-gate agent pipeline that found 146 Firefox bugs in three weeks while keeping engineers in charge of every fix.",
+  "summary": "Mozilla wrapped OpenAI's GPT-6 Cyber model in a small Python orchestration layer on the Codex SDK and pointed it at Firefox's source code. Each agent runs in its own virtual machine with Mozilla's fuzzing tools (programs that throw random or malformed input at software to make it crash), and a finding only counts if it passes a deterministic crash test and a second agent's review. In about three weeks this produced 146 bugs, 17 of them high-severity, and Mozilla says it now finds and fixes roughly eight times as many bugs as in 2025.",
+  "takeaways": [
+    "Mozilla kept the orchestration thin: a small Python wrapper around the Codex SDK that reuses the fuzzing and testing tools its security team already trusted, rather than a new platform.",
+    "False positives were controlled with two gates: a deterministic check (a test case that actually crashes Firefox) and a second agent that verifies the finding, including whether the first agent tampered with the code to fake the crash.",
+    "Target selection was guided by Mozilla's own threat model and docs, plus file-level risk signals like memory-unsafe code and exposure to web content, so the agent spent effort where bugs matter most.",
+    "Humans stay in the loop at the end: the pipeline proposes a patch and test, but a browser engineer checks it fixes the root cause (not just the demo crash) and a second engineer reviews it before merge.",
+    "Variant scanning, searching the codebase for patterns like previously fixed serious bugs, was the biggest bug source: 198 targets from 2023's high-severity bugs surfaced 14 new bugs, 3 of them high-severity.",
+    "Engineer feedback from Bugzilla, Slack and code review is mined for recurring problems and folded back into the agent's instructions, turning normal review work into pipeline improvements."
+  ],
+  "tags": [
+    "agents",
+    "deployment",
+    "safety"
+  ],
+  "readingMinutes": 5,
+  "quiz": [
+    {
+      "question": "Why did Mozilla's pipeline have an extremely low false positive rate?",
+      "options": [
+        "It only scanned code that had never been fuzzed before",
+        "Each finding had to pass a deterministic crash test and then a second agent's validity and severity check",
+        "Every finding was manually reproduced by a security researcher before being logged",
+        "It only reported bugs that matched a known CVE pattern"
+      ],
+      "answer": 1,
+      "explanation": "The two gates did the filtering: a reproducible crash proves the bug is real, and a separate agent confirms the first agent did not alter code to create it and rates severity against the threat model."
+    },
+    {
+      "question": "What is a 'variant scan' in Mozilla's program?",
+      "options": [
+        "Running the same model with several different prompts on one file",
+        "Testing Firefox on many operating system variants",
+        "Having the agent search the codebase for patterns related to bugs that were already found and fixed",
+        "Comparing results from different AI models on the same target"
+      ],
+      "answer": 2,
+      "explanation": "Variant scans start from known security bugs and look for similar flaws elsewhere; they produced the majority of bugs found in September."
+    },
+    {
+      "question": "What role do Mozilla engineers play once the agent produces a suggested patch?",
+      "options": [
+        "None; verified patches are merged automatically",
+        "They only approve the severity rating",
+        "They check that the patch fixes the underlying problem, adjust it, and send it for another engineer's review",
+        "They rewrite every patch from scratch"
+      ],
+      "answer": 2,
+      "explanation": "The patch is a starting point. An engineer confirms it addresses the root cause rather than only the demonstrated crash, and a second engineer reviews conventions and regression tests."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is fuzzing?",
+      "back": "An automated testing method that feeds random or malformed input to a program to find crashes. Mozilla's agents used its existing fuzzing tools to test their theories about vulnerabilities."
+    },
+    {
+      "front": "Mozilla's results after ~3 weeks with GPT-6 Cyber",
+      "back": "146 bugs found in current Firefox code, 17 of them high-severity. Overall, Mozilla reports finding and fixing about 8x as many bugs as in 2025."
+    },
+    {
+      "front": "What were the two gates a finding had to pass?",
+      "back": "First, a deterministic check such as a test case that crashes Firefox. Second, a separate agent that confirms the finding is valid, checks for tampering, and rates severity against Mozilla's threat model."
+    },
+    {
+      "front": "How does Mozilla improve the agent over time?",
+      "back": "It collects engineer comments from Bugzilla, Slack and code review, spots recurring problems in generated patches and reports, and adds that guidance to the agent's instructions."
+    }
+  ],
+  "addedAt": "2026-12-12T05:27:04.765Z",
+  "generatedBy": "claude"
+}

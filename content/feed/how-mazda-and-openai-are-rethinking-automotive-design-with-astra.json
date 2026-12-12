@@ -1,0 +1,80 @@
+{
+  "slug": "how-mazda-and-openai-are-rethinking-automotive-design-with-astra",
+  "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+  "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+  "sourceId": "openai",
+  "sourceName": "OpenAI",
+  "published": "2026-12-09T16:00:00.000Z",
+  "type": "article",
+  "oneLiner": "A forward-deployed engineering story: OpenAI engineers embedded with Mazda so AI agents could design and simulate car parts inside Mazda's own tools.",
+  "summary": "OpenAI's Forward Deployed Engineers worked with Mazda's crash-safety and aerodynamics teams, packaging Mazda's design and simulation guidelines as Codex skills so the Astra model could autonomously reshape parts, mesh them and run simulations in the engineers' existing tools. Astra found a crash-can design that absorbed nearly twice the energy of the starting shape, and a nose panel that improved airflow locally, though a full-car simulation showed total drag got worse, which led to teams of agents optimizing the whole vehicle together. The post also covers surrogate models that predict simulation results, and turning customer workflows into training tasks.",
+  "takeaways": [
+    "FDE work starts by learning the customer's real workflow and tools, here Siemens NX, HyperMesh, OpenFOAM and STAR-CCM+, and fitting AI into them rather than replacing them.",
+    "Customer know-how was captured as reusable \"skills\" (Mazda's design and simulation guidelines) that the agent loaded before working.",
+    "A local win can be a global loss: the improved nose panel raised total drag at the rear, which only Mazda's higher-fidelity simulation revealed. Validate with the customer's trusted tools.",
+    "Teams of agents with a lead coordinator and a shared message board explored the whole car in parallel, reaching an estimated 9.3% drag reduction.",
+    "Once agents generate designs quickly, evaluation becomes the bottleneck. Surrogate models speed it up but invite designs that exploit the surrogate's errors.",
+    "Deployments feed research: customer problems were turned into training tasks, and an internal model trained on them doubled its score on unseen engineering tasks."
+  ],
+  "tags": [
+    "agents",
+    "deployment",
+    "careers"
+  ],
+  "readingMinutes": 8,
+  "quiz": [
+    {
+      "question": "How did OpenAI give Astra Mazda's engineering know-how?",
+      "options": [
+        "By fine-tuning on Mazda's emails",
+        "By encoding Mazda's design and simulation guidelines as Codex skills",
+        "By hiring Mazda engineers",
+        "By reading public car manuals"
+      ],
+      "answer": 1,
+      "explanation": "The team incorporated Mazda's guidelines into Codex skills, which Astra then used to work autonomously in Mazda's tools."
+    },
+    {
+      "question": "Why did the improved nose panel end up increasing total drag?",
+      "options": [
+        "The simulation software crashed",
+        "Air leaving the nose kept more energy and disrupted the wake at the rear of the car",
+        "The panel was too heavy",
+        "Mazda changed the requirements"
+      ],
+      "answer": 1,
+      "explanation": "The higher-fidelity full-car simulation showed the gains at the front were outweighed by added drag at the back."
+    },
+    {
+      "question": "What risk comes with optimizing against a surrogate model?",
+      "options": [
+        "It is always slower",
+        "Agents may find designs that exploit the surrogate's errors instead of truly improving",
+        "It requires no data",
+        "It can't run in parallel"
+      ],
+      "answer": 1,
+      "explanation": "A surrogate approximates simulations; optimizing hard against it can reward its mistakes, so agents must know when to check with real simulations."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a surrogate model?",
+      "back": "A fast model trained on past simulation results that predicts what a full, slow simulation would show."
+    },
+    {
+      "front": "What did OpenAI's FDEs do at Mazda?",
+      "back": "They embedded with Mazda's teams, learned their tools and constraints, and set up AI agents to design and simulate parts within that workflow."
+    },
+    {
+      "front": "What is the lesson of the Mazda nose panel?",
+      "back": "A change that improves one part can hurt the whole system. Validate end to end with the customer's trusted tools."
+    },
+    {
+      "front": "How did the teams of agents share discoveries?",
+      "back": "Through a shared message board, so one team could reuse and combine another team's best design changes."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "canos-pst-and-canos-switch-easing-power-grid-congestion",
+  "title": "CANOS-PST and CANOS-Switch: Easing Power Grid Congestion",
+  "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+  "sourceId": "deepmind",
+  "sourceName": "Google DeepMind",
+  "published": "2026-12-11T14:59:34.000Z",
+  "type": "article",
+  "oneLiner": "How DeepMind pairs graph neural networks with a physics solver to find power-grid rerouting settings in milliseconds instead of minutes or hours.",
+  "summary": "Power grids often have enough electricity but not enough line capacity to move it, a problem called congestion that cost the U.S. over $17 billion in 2025. DeepMind's two new models suggest settings for grid hardware that reroutes power: phase-shifting transformers (devices that steer how much power flows along a line) and substation switches (which change how the grid is connected). By combining a graph neural network with a built-in, differentiable power-flow solver, they match slow traditional optimizers while running 100 to 1,000 times faster in simulation.",
+  "takeaways": [
+    "Congestion is a routing problem, not a supply problem: a few overloaded lines force costly last-minute generator changes even when neighboring lines have spare capacity.",
+    "The models treat the grid as a graph (substations as nodes, lines as edges) and use a graph neural network to predict control settings from a snapshot of layout, demand and generation.",
+    "An embedded differentiable power-flow solver keeps predictions physically valid, a useful pattern: let the ML model propose, and let known physics constrain the answer.",
+    "On a synthetic network with 1,000+ substations and 29 PSTs, CANOS-PST cut line overloads 31%, matching a traditional optimizer at 2–3 orders of magnitude faster; CANOS-Switch cut overloads 21%, versus 10% for a fast approximate solver.",
+    "Speed changes the use case: millisecond solves let operators and planners test thousands of scenarios, such as whether a proposed solar or wind farm can connect without new lines.",
+    "It is still research: results are on simulated networks, each model controls only one kind of equipment, and real deployment needs expert offline testing against live operations."
+  ],
+  "tags": [
+    "research"
+  ],
+  "readingMinutes": 5,
+  "quiz": [
+    {
+      "question": "What is grid congestion, as described in the piece?",
+      "options": [
+        "Not enough power plants to meet demand",
+        "Enough power overall, but some transmission lines are at their limit so power can't reach where it's needed",
+        "Too many consumers connecting at the same time of day",
+        "Network delays in the grid's control software"
+      ],
+      "answer": 1,
+      "explanation": "Congestion is about line capacity. Each line can carry only so much before overheating, so operators must reroute power or change generation even when supply is sufficient."
+    },
+    {
+      "question": "Why do the CANOS models include a differentiable power-flow solver alongside the neural network?",
+      "options": [
+        "To make the model smaller so it fits on grid hardware",
+        "To replace the neural network entirely at inference time",
+        "To ensure the predicted settings obey the physics of how electricity actually flows",
+        "To generate synthetic training data from historical outages"
+      ],
+      "answer": 2,
+      "explanation": "The solver models real power flow, so the neural network's predicted PST or switch settings stay physically valid rather than just plausible-looking."
+    },
+    {
+      "question": "Why do grid operators often fall back on expensive generator adjustments today?",
+      "options": [
+        "Phase-shifting transformers and switches are rarely installed",
+        "Regulations forbid changing grid topology",
+        "Traditional optimizers that compute rerouting settings are too slow to use in day-to-day operations",
+        "Generator adjustments are actually cheaper than rerouting"
+      ],
+      "answer": 2,
+      "explanation": "Conventional tools must solve AC physics over huge combinations of settings, which is too slow, so operators use costly redispatch even when existing hardware could clear the bottleneck."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Phase-shifting transformer (PST)",
+      "back": "Grid hardware that steers how much power flows along a particular transmission line. CANOS-PST predicts PST settings to move power off overloaded lines."
+    },
+    {
+      "front": "Topology optimization (power grids)",
+      "back": "Changing how the grid is connected, for example by opening or closing switches inside substations, to route power around bottlenecks. CANOS-Switch handles this."
+    },
+    {
+      "front": "Graph neural network (GNN)",
+      "back": "A neural network designed for data shaped like a network of connected nodes. It suits power grids, where substations connect through lines."
+    },
+    {
+      "front": "Headline CANOS results",
+      "back": "CANOS-PST cut overloads 31% (matching a traditional optimizer) and CANOS-Switch 21% (vs 10% for a fast approximate solver), both 100–1,000x faster, on simulated networks."
+    }
+  ],
+  "addedAt": "2026-12-12T05:27:04.214Z",
+  "generatedBy": "claude"
+}

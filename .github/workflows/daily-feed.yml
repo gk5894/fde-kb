@@ -1,0 +1,41 @@
+# Runs the feed job twice a day and commits any new posts.
+# Claude is only called for posts it hasn't seen before, so a second run costs little.
+# Vercel redeploys automatically when the commit lands.
+name: Daily feed
+
+on:
+  schedule:
+    - cron: "0 13 * * *" # 13:00 UTC (morning in the US)
+    - cron: "0 1 * * *" # 01:00 UTC (evening in the US)
+  workflow_dispatch: {} # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Fetch and summarize new posts
+        run: npm run ingest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INGEST_MAX_NEW: ${{ vars.INGEST_MAX_NEW || '8' }}
+      - name: Commit new posts
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add content/feed
+          if git diff --cached --quiet; then
+            echo "No new posts this run."
+          else
+            git commit -m "Feed: $(git diff --cached --name-only | wc -l | tr -d ' ') new post(s)"
+            git push
+          fi

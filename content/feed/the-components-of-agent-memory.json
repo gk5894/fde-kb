@@ -1,0 +1,81 @@
+{
+  "slug": "the-components-of-agent-memory",
+  "title": "The components of agent memory",
+  "url": "https://www.anthropic.com/research/components-of-agent-memory",
+  "sourceId": "anthropic-engineering",
+  "sourceName": "Anthropic Engineering",
+  "author": "Anthropic",
+  "published": "2026-11-06T00:00:00.000Z",
+  "type": "article",
+  "oneLiner": "What Anthropic learned about giving Claude memory between sessions, including \"dreaming\": reviewing past logs offline to fix and reorganize notes.",
+  "summary": "Anthropic describes agent memory as notes Claude writes during work and reads in later sessions, plus \"dreaming\", an offline pass where Claude rereads transcripts to correct, consolidate and reorganize those notes. Tests on a benchmark, Pokémon Red and large document sets show newer models judge what's worth saving much better than older ones, and do best when told what memory is for rather than given strict rules. Dreaming can fix wrong notes, build linked wikis that beat search alone on questions spanning many documents, and keep the always-loaded layer of memory small.",
+  "takeaways": [
+    "Writing a memory is a prediction that the information will matter later. Good memory saves what can't be looked up again, like strategies, plans and tested rules, not facts visible on screen.",
+    "Stronger models judge what's worth saving on their own. In Pokémon, an older model wrote 413 files and earned one badge; a newer one wrote ten and earned four.",
+    "Tell the model what memory is for, not how to use it. Fixed rules such as \"record only failures\" reduced the benefit for strong models, while explicit steering mainly helped older ones.",
+    "Dreaming checks notes against the original transcripts, so it can catch mistakes that would otherwise be trusted in every later session.",
+    "A Claude-maintained wiki helped most on questions that span several documents (87% vs 73% with search alone), and less when an answer sat in one document.",
+    "Keep the memory loaded into every session small, like an index (Claude Code loads only the first 200 lines or 25 KB of MEMORY.md), because long instruction files reduce how well they're followed."
+  ],
+  "tags": [
+    "agents",
+    "prompting",
+    "research"
+  ],
+  "readingMinutes": 17,
+  "quiz": [
+    {
+      "question": "What does Anthropic mean by \"dreaming\"?",
+      "options": [
+        "Generating images",
+        "Claude using idle time to review past transcripts and fix or reorganize its memory notes",
+        "Training a new model overnight",
+        "Running random experiments"
+      ],
+      "answer": 1,
+      "explanation": "Dreaming is an offline pass over logs that corrects wrong notes, merges duplicates and builds representations like wikis."
+    },
+    {
+      "question": "What happened when strong models were given a fixed rule like \"record only failures\"?",
+      "options": [
+        "Scores improved a lot",
+        "Nothing changed",
+        "They lost much of the benefit memory had given them",
+        "They stopped using memory"
+      ],
+      "answer": 2,
+      "explanation": "For stronger models, letting them judge what's salient worked better than rigid rules set in advance."
+    },
+    {
+      "question": "When did a Claude-built wiki help the most compared with search alone?",
+      "options": [
+        "When the answer was in a single document",
+        "On questions needing information from several documents",
+        "On math problems",
+        "When there was no search tool"
+      ],
+      "answer": 1,
+      "explanation": "On merger questions spanning multiple documents, using the wiki scored 87% vs 73% for search alone; for single-document lookups it showed no clear gain."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is agent memory, in Anthropic's definition?",
+      "back": "Knowledge Claude gains from experience and keeps between sessions as context it can read later. It doesn't include weight changes, in-context learning or compaction."
+    },
+    {
+      "front": "Why is writing a memory note a prediction?",
+      "back": "Saving something bets that it will be needed again, which the agent can't know for sure in the moment."
+    },
+    {
+      "front": "What should go in an agent's memory?",
+      "back": "Things it can't easily see or look up again: strategies, plans, tested rules and known traps. Not facts it can read directly."
+    },
+    {
+      "front": "Why keep the always-loaded memory layer small?",
+      "back": "It uses tokens in every session, an error spreads everywhere, and long instruction files reduce how well they're followed."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}

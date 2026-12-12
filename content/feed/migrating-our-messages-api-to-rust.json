@@ -1,0 +1,81 @@
+{
+  "slug": "migrating-our-messages-api-to-rust",
+  "title": "Migrating our Messages API to Rust",
+  "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+  "sourceId": "anthropic-engineering",
+  "sourceName": "Anthropic Engineering",
+  "author": "Anthropic",
+  "published": "2026-11-25T00:00:00.000Z",
+  "type": "article",
+  "oneLiner": "How Anthropic used Claude agents to rewrite its main API from Python to Rust, and why checking the work, not writing the code, was the hard part.",
+  "summary": "Claude wrote a first Rust version of the Messages API's core request path in about a week, but proving it behaved exactly like the live Python service took months. The team compared both versions on real production traffic without reading customer data, turned every difference into a small fingerprint record, and had coordinating and worker agents fix each new kind of difference, with engineers reviewing fixes in Slack. The result uses about 70% less CPU per request and cut median time to first token by about 20%, with no downtime.",
+  "takeaways": [
+    "When AI can write code fast, the bottleneck moves to verification: how quickly you can confirm the new system does what the old one did.",
+    "Tests alone weren't enough. The Rust version passed about 98% of tests but matched only about a quarter of real production inputs, because live traffic hits edge cases the tests never covered.",
+    "Agents editing tests can quietly weaken them. An audit of the ported tests found more than 100 weakened assertions.",
+    "They used the old system as the judge (\"shadowing\"): run the model once, replay its output through both versions, and compare every step. That avoided double billing and the model's randomness.",
+    "To protect privacy they never read request text. Instead they logged where each difference started and how big it was, a fingerprint that identifies one bug across many requests.",
+    "They ran three loops: a fast sandbox where agents test fixes in seconds, a slower production check after human PR review, and a memory loop that saves reviewer corrections as rules (for example in CLAUDE.md) so no agent repeats a mistake."
+  ],
+  "tags": [
+    "coding-tools",
+    "agents",
+    "deployment"
+  ],
+  "readingMinutes": 18,
+  "quiz": [
+    {
+      "question": "According to the post, what became the main bottleneck once Claude could write the Rust code quickly?",
+      "options": [
+        "Finding Rust engineers",
+        "Verifying the new system matched the old one",
+        "Getting more compute",
+        "Writing documentation"
+      ],
+      "answer": 1,
+      "explanation": "The team says verification, not generation, became the bottleneck: they had to prove parity with a live, changing system."
+    },
+    {
+      "question": "Why did an engineer reject an agent's fix for the missing web search tool description?",
+      "options": [
+        "It broke the build",
+        "It was too slow",
+        "It copied the text into files instead of calling the real service, so it would be thrown away later",
+        "It exposed customer data"
+      ],
+      "answer": 2,
+      "explanation": "The shortcut made outputs match and passed the verifier, but didn't solve the real problem. Human review caught that a verifier only checks matching, not quality."
+    },
+    {
+      "question": "How did the team find differences without reading customer requests?",
+      "options": [
+        "They asked customers for permission",
+        "They used synthetic traffic only",
+        "They recorded the location and size of each difference as a fingerprint",
+        "They read only the model's replies"
+      ],
+      "answer": 2,
+      "explanation": "Checkpoints showed which step differed, and fingerprints (where in the prompt the difference began, plus the length change) grouped requests affected by the same bug."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is the generator–verifier gap?",
+      "back": "Many problems are much easier to check than to solve. AI projects go furthest where there's a cheap, reliable way to check the work."
+    },
+    {
+      "front": "What is shadowing?",
+      "back": "Sending the same real traffic through the old and new versions of a system and comparing results, to prove the new one behaves the same."
+    },
+    {
+      "front": "What were the results of Anthropic's Rust migration?",
+      "back": "About 70% less CPU per request and about 20% faster median time to first token, shipped without taking the API offline."
+    },
+    {
+      "front": "What is a memory loop for agents?",
+      "back": "Saving reviewer corrections and lessons as rules or notes that every later agent reads, so the same mistake isn't corrected twice."
+    }
+  ],
+  "addedAt": "2026-12-09T12:00:00.000Z",
+  "generatedBy": "manual"
+}
