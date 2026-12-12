@@ -27,6 +27,13 @@ import Parser from "rss-parser";
 import { parseHTML } from "linkedom";
 import { Readability } from "@mozilla/readability";
 import type { Post, PostType, Source } from "../src/lib/types";
+import { EnvHttpProxyAgent, setGlobalDispatcher } from "undici";
+
+// Cloud sandboxes reach the internet through a proxy set in HTTPS_PROXY/HTTP_PROXY.
+// Node's built-in fetch ignores those variables, so route requests through them.
+if (process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy) {
+  setGlobalDispatcher(new EnvHttpProxyAgent());
+}
 import { PostSchema, SYSTEM, buildPost, lengthInstructions, slugify } from "./feed-shared";
 
 const ROOT = process.cwd();
@@ -82,6 +89,13 @@ function normalizeUrl(u: string) {
   } catch {
     return u;
   }
+}
+
+/** "fetch failed" hides the real reason (DNS, refused, proxy 403…) in error.cause. */
+function describeError(e: unknown): string {
+  const err = e as Error & { cause?: { code?: string; message?: string } };
+  const cause = err.cause ? ` (${err.cause.code ?? ""}${err.cause.code && err.cause.message ? ": " : ""}${err.cause.message ?? ""})` : "";
+  return `${err.message}${cause}`;
 }
 
 async function fetchText(url: string): Promise<string> {
@@ -253,7 +267,7 @@ async function main() {
             c.author = page.author;
             c.rssText = page.text;
           } catch (e) {
-            console.warn(`  ! ${c.url}: ${(e as Error).message}`);
+            console.warn(`  ! ${c.url}: ${describeError(e)}`);
             continue;
           }
         }
@@ -263,7 +277,7 @@ async function main() {
       }
       console.log(`${source.name}: ${found.length} found, ${kept} new`);
     } catch (e) {
-      console.warn(`${source.name}: failed — ${(e as Error).message}`);
+      console.warn(`${source.name}: failed — ${describeError(e)}`);
     }
   }
 
@@ -302,7 +316,7 @@ async function main() {
         console.log(`  queued: ${file} (${text.length} chars)`);
         n++;
       } catch (e) {
-        console.warn(`  ! ${c.url}: ${(e as Error).message}`);
+        console.warn(`  ! ${c.url}: ${describeError(e)}`);
       }
     }
     console.log(`Queued ${n} item(s) in ${QUEUE_DIR}.`);
