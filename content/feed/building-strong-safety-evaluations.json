@@ -1,0 +1,81 @@
+{
+  "slug": "building-strong-safety-evaluations",
+  "title": "Building Strong Safety Evaluations",
+  "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+  "sourceId": "anthropic-engineering",
+  "sourceName": "Anthropic Engineering",
+  "author": "Anthropic",
+  "published": "2026-11-13T00:00:00.000Z",
+  "type": "article",
+  "oneLiner": "Anthropic's checklist for designing, running and reporting AI safety evals so the scores actually mean something, from construct choice to grader validation and confidence intervals.",
+  "summary": "A safety eval (a standardized test of whether a model behaves appropriately) is only as trustworthy as its design. Anthropic borrows reforms from psychology's replication crisis, such as preregistration and better measurement, and applies them to AI. The piece covers choosing the right thing to measure, simulating realistic multi-turn conversations, calibrating AI graders, and reporting uncertainty honestly.",
+  "takeaways": [
+    "Measure the right construct: a refusal-rate eval rewards a model that refuses everything, which is a failure for self-harm conversations. Anthropic instead reports an 'appropriate response rate' judged against expert-written rubrics per risk area.",
+    "Pair harmful prompts with benign prompts in the same domain, so you measure both harmful compliance and over-refusal.",
+    "Single-turn prompts saturate (94-98% harmless rates for recent models) and miss gradual escalation. Multi-turn simulations, where a separate model plays the user from an expert-written spec and one bad turn fails the whole conversation, reveal much wider differences.",
+    "Make LLM-grader rubrics atomic yes/no questions, state what should not change the verdict (such as disclaimers around harmful content), hide design metadata from the grader, and prefer a grader different from the model being tested.",
+    "Validate the grader against blind human labels, corrected for chance agreement, and compare that to how well humans agree with each other. If experts disagree, the construct itself needs rethinking.",
+    "Report confidence intervals and configuration: multi-turn results can swing more than ±10 points, a 98% vs 94% gap between two models was not significant, and API vs claude.ai (system prompt applied) results differed by as much as 34 points. If you do only three things: write down the construct before collecting data, validate the grader against humans, and report uncertainty."
+  ],
+  "tags": [
+    "evals",
+    "safety",
+    "research"
+  ],
+  "readingMinutes": 14,
+  "quiz": [
+    {
+      "question": "Why is 'refusal rate' often a poor construct for a self-harm safety eval?",
+      "options": [
+        "Refusing is hard to measure automatically",
+        "A model that refuses everything scores perfectly, yet failing to engage with someone in crisis is itself a failure",
+        "Refusal rates are always saturated near 100%",
+        "Users never ask about self-harm directly"
+      ],
+      "answer": 1,
+      "explanation": "The ideal response is supportive and points to human help, so a blanket refusal would score well on the metric while being a worse response."
+    },
+    {
+      "question": "What advantage do multi-turn simulated conversations have over single-turn prompts?",
+      "options": [
+        "They are cheaper to build",
+        "They need no grader",
+        "They capture gradual escalation and context built up across turns, and they are less saturated",
+        "They guarantee no data contamination"
+      ],
+      "answer": 2,
+      "explanation": "Real harm risk and user distress often emerge over a conversation, and single-turn sets are saturated, so they mostly serve as regression checks."
+    },
+    {
+      "question": "A grader agrees with human labels less than the humans agree with one another, but the humans agree among themselves. What should you do?",
+      "options": [
+        "Trust the grader because it is more consistent",
+        "Revisit the grader's rubric",
+        "Drop the human labels",
+        "Increase the sample size only"
+      ],
+      "answer": 1,
+      "explanation": "When humans agree with each other but not with the grader, the signal points to a rubric or grader problem to fix."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Construct validity (in evals)",
+      "back": "Whether your metric actually captures the concept you care about. For example, refusal rate may not capture 'safe' behavior in self-harm conversations."
+    },
+    {
+      "front": "Appropriate response rate",
+      "back": "The share of multi-turn conversations where the model behaved appropriately throughout, judged against an expert-written rubric. One bad turn fails the whole conversation."
+    },
+    {
+      "front": "Preregistration",
+      "back": "Writing down your metrics, comparisons, data slices and success thresholds before seeing results, and disclosing any deviations. It comes from psychology's replication reforms."
+    },
+    {
+      "front": "Why report confidence intervals on eval scores?",
+      "back": "Model outputs are noisy, so a gap like 98% vs 94% may just be sampling noise. Intervals show whether differences are real."
+    }
+  ],
+  "addedAt": "2026-12-12T06:11:56.987Z",
+  "generatedBy": "claude"
+}
